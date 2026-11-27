@@ -69,6 +69,26 @@ Preview the production build locally:
 npm run preview
 ```
 
+### DOI preview artifact
+
+The **Build DOI preview** GitHub Actions workflow can be run manually after the workflow
+file is present on the default branch. It always checks out the latest `DOI-button` branch
+and builds a site for the root of a domain (`BASE_PATH=""`). The build takes about two hours.
+
+Download the `doi-preview` artifact from the completed workflow run, extract the downloaded
+ZIP, and copy `doi-preview.tar.gz` to the VM. Extract it into an empty directory on the VM:
+
+```bash
+mkdir -p doi-preview
+tar -xzf doi-preview.tar.gz -C doi-preview
+```
+
+Configure the VM's web server to serve that directory at the domain root. It must serve
+existing files and prerendered pages first, including extensionless URLs mapped to `.html`
+files, and use the generated `404.html` as the client-side fallback for other routes.
+Test direct navigation and refresh on both prerendered and client-side routes. The artifact
+expires after seven days; it can be downloaded again by rerunning the workflow.
+
 ## Useful Scripts
 
 - `npm run check` - type and Svelte checks
