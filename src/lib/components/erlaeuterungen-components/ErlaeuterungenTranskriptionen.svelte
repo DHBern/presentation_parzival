@@ -11,8 +11,7 @@
 <p>Paratexte wie Notizen, Marginalien, Kustoden und Reklamanten werden kursiviert wiedergegeben.</p>
 <ErlaeuterungenExample href="/transkriptionen/d/8/1" label="D 8.1">
 	<span class="tei-name"
-		><span data-ref="regp:p0094"><span class="initial Farbe: blau">G</span>Ahmvͦreth</span
-		></span
+		><span data-ref="regp:p0094"><span class="initial Farbe: blau">G</span>Ahmvͦreth</span></span
 	>
 	ſprach ave ſan. <span class="tei-note3 marginalia">Gahmuret</span>
 </ErlaeuterungenExample>
@@ -50,8 +49,7 @@
 <p>Prachtinitialen: rot, größere Schrift, Goldhintergrund.</p>
 <ErlaeuterungenExample href="/transkriptionen/d/1/01-01?" label="D 1.1">
 	<span class="content">
-		<span class="glory-initial">I</span>ST zwiuel h<span class="tei-choice1">(er)</span>zen
-		nahgebur
+		<span class="glory-initial">I</span>ST zwiuel h<span class="tei-choice1">(er)</span>zen nahgebur
 	</span>
 </ErlaeuterungenExample>
 <p>
@@ -79,12 +77,12 @@
 	</span>
 </ErlaeuterungenExample>
 
-<p>
-	Versalien und Majuskeln werden in Fettdruck und in größerer Schrift wiedergegeben.
+<div>
+	<p>Versalien und Majuskeln werden in Fettdruck und in größerer Schrift wiedergegeben.</p>
 	<ErlaeuterungenExample href="/transkriptionen/t/1/15?" label="L 1.15">
 		<span class="content"><span class="tei-hi4 versal Versal">D</span>iz fligende bîſpel.</span>
 	</ErlaeuterungenExample>
-</p>
+</div>
 
 <p>
 	Überschriften: orangefarbig und fett (z. B.: <span class="tei-hi1 red rot">Her parcifal</span>).

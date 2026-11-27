@@ -1,5 +1,6 @@
 <script>
 	import Popover from '$lib/components/Popover.svelte';
+	import Zitierempfehlung from '$lib/components/Zitierempfehlung.svelte';
 </script>
 
 <svelte:head>
@@ -17,9 +18,13 @@
 </div>
 
 <div class="container mx-auto typography">
-	<h1 class="h1 mb-4">
-		Wolfram von Eschenbach, ›Parzival‹.<br />Eine überlieferungskritische Ausgabe in digitaler Form
-	</h1>
+	<div class="flex items-baseline justify-between gap-4 flex-wrap">
+		<h1 class="h1 min-w-0 mb-4">
+			Wolfram von Eschenbach, ›Parzival‹.<br />Eine überlieferungskritische Ausgabe in digitaler
+			Form
+		</h1>
+		<Zitierempfehlung mode="popup" />
+	</div>
 	<h2>Voraussetzungen</h2>
 
 	<p>

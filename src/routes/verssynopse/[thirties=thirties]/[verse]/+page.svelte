@@ -3,6 +3,7 @@
 	import VerseSelector from '$lib/components/VerseSelector.svelte';
 	import { base } from '$app/paths';
 	import { goto } from '$app/navigation';
+	import Zitierempfehlung from '$lib/components/Zitierempfehlung.svelte';
 
 	/** @type {{data: import('./$types').PageData}} */
 	let { data } = $props();
@@ -58,7 +59,10 @@
 </svelte:head>
 
 <div class="container mx-auto p-4 grid lg:grid-cols-[1fr_auto] justify-between gap-9">
-	<h1 class="h1 w-full col-span-full">Verssynopse zu {thirties}.{verseNoZero}</h1>
+	<div class="col-span-full flex items-baseline justify-between gap-4 flex-wrap">
+		<h1 class="h1 min-w-0">Verssynopse zu {thirties}.{verseNoZero}</h1>
+		<Zitierempfehlung mode="popup" />
+	</div>
 	<section class="lg:order-2">
 		<Switch
 			name="hyparchetypes-slider"
