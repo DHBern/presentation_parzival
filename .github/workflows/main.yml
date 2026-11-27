@@ -2,12 +2,8 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: ["main", "dev", "DOI-button"]
+    branches: ["main", "dev"]
   workflow_dispatch:
-
-concurrency:
-  group: github-pages
-  cancel-in-progress: false
 
 jobs:
   build_site:
@@ -20,8 +16,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-        with:
-          ref: ${{ github.ref == 'refs/heads/DOI-button' && 'refs/heads/main' || github.ref }}
 
       - name: Install Node.js
         uses: actions/setup-node@v7
@@ -63,28 +57,6 @@ jobs:
           NODE_OPTIONS: "--max_old_space_size=9000"
         run: |
           npm run build
-
-      - name: Checkout DOI-button
-        uses: actions/checkout@v7
-        with:
-          ref: DOI-button
-          path: doi-button-source
-
-      - name: Install DOI-button dependencies
-        working-directory: doi-button-source
-        run: npm ci
-
-      - name: Build DOI-button preview
-        working-directory: doi-button-source
-        env:
-          BASE_PATH: "/doi-button"
-          NODE_OPTIONS: "--max_old_space_size=9000"
-        run: npm run build
-
-      - name: Add DOI-button preview to site
-        run: |
-          test ! -e build/doi-button
-          mv doi-button-source/build build/doi-button
 
       - name: Upload Artifacts
         uses: actions/upload-pages-artifact@v5
