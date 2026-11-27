@@ -2,7 +2,7 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: ["main", "dev", "DOI-button"]
+    branches: ["main", "dev"]
   workflow_dispatch:
 
 concurrency:
@@ -20,8 +20,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-        with:
-          ref: ${{ github.ref == 'refs/heads/DOI-button' && 'refs/heads/main' || github.ref }}
 
       - name: Install Node.js
         uses: actions/setup-node@v7
@@ -63,42 +61,6 @@ jobs:
           NODE_OPTIONS: "--max_old_space_size=9000"
         run: |
           npm run build
-
-      - name: Checkout DOI-button
-        uses: actions/checkout@v7
-        with:
-          ref: DOI-button
-          path: doi-button-source
-
-      - name: Checkout workflow source
-        uses: actions/checkout@v7
-        with:
-          ref: ${{ github.sha }}
-          path: workflow-source
-
-      - name: Install DOI-button dependencies
-        working-directory: doi-button-source
-        run: npm ci
-
-      - name: Build DOI-button preview
-        working-directory: doi-button-source
-        env:
-          BASE_PATH: "/doi-button"
-          NODE_OPTIONS: "--max_old_space_size=9000"
-        run: npm run build
-
-      - name: Add DOI-button preview to site
-        run: |
-          test ! -e build/doi-button
-          mv doi-button-source/build build/doi-button
-
-      - name: Install shared fallback
-        run: |
-          test -f build/404.html
-          test -f build/doi-button/404.html
-          test ! -e build/_main-fallback.html
-          mv build/404.html build/_main-fallback.html
-          cp workflow-source/.github/pages-fallback.html build/404.html
 
       - name: Upload Artifacts
         uses: actions/upload-pages-artifact@v5

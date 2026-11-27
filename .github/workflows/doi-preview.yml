@@ -1,0 +1,69 @@
+name: Build DOI preview
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    services:
+      existdb:
+        image: existdb/existdb:6.2.0
+        ports:
+          - 8081:8080
+    steps:
+      - name: Checkout DOI-button
+        uses: actions/checkout@v7
+        with:
+          ref: DOI-button
+
+      - name: Install Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install eXist-db package
+        env:
+          EXISTDB_USER: "admin"
+          EXISTDB_PASS: ""
+          EXISTDB_SERVER: "http://127.0.0.1:8081"
+        run: npm run installXar
+
+      - name: Free disk space
+        uses: jlumbroso/free-disk-space@main
+        with:
+          tool-cache: true
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: true
+          docker-images: false
+          swap-storage: true
+
+      - name: Build preview
+        env:
+          BASE_PATH: ""
+          NODE_OPTIONS: "--max_old_space_size=9000"
+        run: npm run build
+
+      - name: Package preview
+        run: |
+          du -sh build
+          tar -czf doi-preview.tar.gz -C build .
+          ls -lh doi-preview.tar.gz
+
+      - name: Upload preview
+        uses: actions/upload-artifact@v7
+        with:
+          name: doi-preview
+          path: doi-preview.tar.gz
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
