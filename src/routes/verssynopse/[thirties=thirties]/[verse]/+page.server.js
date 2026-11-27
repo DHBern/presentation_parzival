@@ -281,7 +281,6 @@ export async function load({ fetch, params }) {
 			);
 		}
 	});
-	console.log(enhancedMetadata);
 	return {
 		thirties,
 		verse,

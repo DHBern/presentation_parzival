@@ -1,6 +1,7 @@
 <script>
 	import H2Hoverable from '$lib/components/H2Hoverable.svelte';
 	import { base } from '$app/paths';
+	import Zitierempfehlung from '$lib/components/Zitierempfehlung.svelte';
 </script>
 
 <svelte:head>
@@ -8,7 +9,10 @@
 </svelte:head>
 
 <div class="container mx-auto typography">
-	<h1>Publikationen zum Projekt</h1>
+	<div class="flex items-baseline justify-between gap-4 flex-wrap">
+		<h1>Publikationen zum Projekt</h1>
+		<Zitierempfehlung mode="popup" />
+	</div>
 
 	<H2Hoverable id="publikationen">Publikationen (in Auswahl)</H2Hoverable>
 
