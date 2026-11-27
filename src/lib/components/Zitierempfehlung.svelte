@@ -19,6 +19,7 @@
 	 * the inline `<p>` plus
 	 * a copy-to-clipboard button. In popup mode `aria-haspopup="dialog"` is
 	 * set on the trigger button.
+	 * `class` adds classes to the popup container; it has no effect in inline mode.
 	 *
 	 * `variant` inserts a string after "Digitale Ausgabe":
 	 * omitted -> nothing, `'fassungen'` -> ` nach Fassungen`,
@@ -36,12 +37,20 @@
 	 *   citationSlug?: string,
 	 *   citationId?: string,
 	 *   citationDoi?: string | null,
+	 *   class?: string,
 	 *   variant?: 'fassungen' | 'eintextedition'
 	 * }} Props
 	 */
 
 	/** @type {Props} */
-	let { mode = 'inline', variant, citationSlug, citationId, citationDoi } = $props();
+	let {
+		mode = 'inline',
+		variant,
+		citationSlug,
+		citationId,
+		citationDoi,
+		class: hostClass = ''
+	} = $props();
 
 	const citation = $derived.by(() => {
 		if (citationDoi !== undefined) {
@@ -108,16 +117,18 @@
 {#snippet body()}
 	<p bind:this={bodyElement}>
 		Wolfram von Eschenbach, ›Parzival‹, Digitale Ausgabe{insert}, hg. von Michael Stolz in
-		Zusammenarbeit mit Stefan Abel und einem internationalen Editionsteam, parzival.unibe.ch
-		(Zugriff: [aktuelles Datum]){#if citation}
-			{citation.citation_scope ? `${citation.citation_scope}: ` : ''}
-			<a class="anchor" href={citation.citation_doi}>{citation.citation_doi}</a>
+		Zusammenarbeit mit Stefan Abel und einem internationalen Editionsteam, {#if citation}
+			<a class="anchor" href={citation.citation_doi}>{citation.citation_doi}</a
+			>{citation.citation_scope ? ` (${citation.citation_scope})` : ''}
+		{:else}
+			parzival.unibe.ch
 		{/if}
+		[Zugriff: [aktuelles Datum]]
 	</p>
 {/snippet}
 
 {#if mode === 'popup'}
-	<div class="@container/citation flex flex-[0_1_25rem] w-100 min-w-15 max-w-full justify-end">
+	<div class="@container/citation flex flex-[0_1_25rem] w-100 min-w-15 max-w-full {hostClass}">
 		<Popover
 			ariaHaspopup="dialog"
 			ariaLabel={doi ? `Zitierempfehlung: ${doi}` : 'Zitierempfehlung'}
@@ -127,7 +138,7 @@
 				{#if doi}
 					<img src={doiLogo} alt="" width="28" height="28" class="shrink-0" />
 					<span class="hidden sm:@min-[14rem]/citation:inline">
-						zitierempfehlung<span class="hidden @min-[25rem]/citation:inline">: {doi}</span>
+						Zitierempfehlung<span class="hidden @min-[25rem]/citation:inline">: {doi}</span>
 					</span>
 				{:else}
 					<span>Zitierempfehlung</span>
