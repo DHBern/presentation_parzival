@@ -1,10 +1,26 @@
+<script module>
+	import { citations, findFacsimileCitation } from '$lib/data/citations';
+
+	const citationData = await citations;
+</script>
+
 <script>
 	import H2Hoverable from '$lib/components/H2Hoverable.svelte';
 	import Zitierempfehlung from '$lib/components/Zitierempfehlung.svelte';
+	import doiLogo from '$lib/assets/DOI_logo.svg';
 
 	/** @type {{data: import('./$types').PageData}} */
 	let { data } = $props();
 	let { sigla } = $derived(data);
+
+	/** @param {string} loc */
+	function addDoiLogo(loc) {
+		return loc.replace(
+			/(<a\b[^>]*>\s*Digitalfaksimile)(\s*<\/a\s*>)/i,
+			(_, link, closingTag) =>
+				`${link} <img src="${doiLogo}" alt="" width="28" height="28" class="inline-block align-middle ml-1" />${closingTag}`
+		);
+	}
 </script>
 
 <svelte:head>
@@ -33,9 +49,11 @@
 	{#each [...sigla.codices, ...sigla.fragments] as { "handle": handle, "sigil": sigil, "info-h1": info_h2, "info-h2": loc, info }}
 		<!-- set the id of h2 (for fraction use handles, for codices use case-sensitive sigils) -->
 		{@const id = handle[0] === 'f' ? handle : sigil}
+		{@const facsimileCitation = findFacsimileCitation(citationData.citations, handle)}
+		{@const locWithDoi = facsimileCitation ? addDoiLogo(loc) : loc}
 		<H2Hoverable {id}>{@html info_h2}</H2Hoverable>
 		<div class="[&_ul]:!list-none [&_ul]:!pl-0 [&_li]:font-bold">
-			{@html loc}
+			{@html locWithDoi}
 		</div>
 		{#if info}
 			<p>{@html info}</p>

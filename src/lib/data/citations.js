@@ -51,6 +51,23 @@ export function findCitation(citations, { slug, id }) {
 	return citations.find((entry) => (id ? entry.id === id : !!slug && entry.slug === slug));
 }
 
+/** @type {Record<string, string>} */
+const facsimileCitationIds = {
+	d: 'Parzival-Projekt_d',
+	g: 'Parzival-Projekt_g',
+	m: 'Parzival-Projekt_m',
+	r: 'Parzival-Projekt_r',
+	t: 'Parzival-Projekt_t',
+	v: 'Parzival-Projekt_v',
+	fr32: 'Parzival-Projekt_t'
+};
+
+/** @param {Citation[]} citations @param {string} handle */
+export function findFacsimileCitation(citations, handle) {
+	const id = facsimileCitationIds[handle];
+	return id ? findCitation(citations, { id }) : undefined;
+}
+
 /** @param {URL} url @param {string} base */
 export function getCitationSlug(url, base) {
 	// During SSR, SvelteKit's base can be relative (e.g. "." or "..").

@@ -51,6 +51,7 @@ try {
 const {
 	citations,
 	findCitation,
+	findFacsimileCitation,
 	findPageCitation,
 	getCitationSlug,
 	loadCitations,
@@ -125,6 +126,29 @@ test('matches each witness independently and supports non-transcription pages', 
 	assert.equal(findCitation(registry, { slug: 'transkriptionen/g' })?.id, 'g');
 	assert.equal(findCitation(registry, { slug: 'textzeugen' })?.id, 'textzeugen');
 	assert.equal(registry[0].citation_doi, entries[0].citation_doi);
+});
+
+test('selects facsimile project citations, including the shared Zürich project', () => {
+	const projects = ['d', 'g', 'm', 'r', 't', 'v'].map((handle) => ({
+		id: `Parzival-Projekt_${handle}`,
+		slug: '',
+		citation_doi: `https://doi.org/10.12345/project-${handle}`,
+		citation_scope: null
+	}));
+	const registry = parseCitations([...entries, ...projects]);
+	for (const [handle, project] of [
+		['d', 'd'],
+		['g', 'g'],
+		['m', 'm'],
+		['r', 'r'],
+		['t', 't'],
+		['v', 'v'],
+		['fr32', 't']
+	]) {
+		assert.equal(findFacsimileCitation(registry, handle)?.id, `Parzival-Projekt_${project}`);
+	}
+	assert.equal(findFacsimileCitation(registry, 'vv'), undefined);
+	assert.equal(findFacsimileCitation(parseCitations(entries), 'd'), undefined);
 });
 
 test('does not guess missing slugs, prefix matches, or empty-slug projects', () => {
