@@ -59,6 +59,7 @@ const facsimileCitationIds = {
 	r: 'Parzival-Projekt_r',
 	t: 'Parzival-Projekt_t',
 	v: 'Parzival-Projekt_v',
+	vv: 'Parzival-Projekt_v',
 	fr32: 'Parzival-Projekt_t'
 };
 
