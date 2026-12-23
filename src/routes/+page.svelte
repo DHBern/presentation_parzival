@@ -3,6 +3,7 @@
 	import TextzeugenSelector from '$lib/components/TextzeugenSelector.svelte';
 	import Devilstable from './Devilstable.svelte';
 	import H2Hoverable from '$lib/components/H2Hoverable.svelte';
+	import Zitierempfehlung from '$lib/components/Zitierempfehlung.svelte';
 
 	/** @type {{data: import('./$types').PageData}} */
 	let { data } = $props();
@@ -19,9 +20,8 @@
 	<section class="col-span-full">
 		<div class="mt-20 mb-4">
 			<h1 class="h1">Wolfram von Eschenbach, ›Parzival‹: Digitale Edition</h1>
-			<small>
-				Ein Projekt des Schweizerischen Nationalfonds und der Deutschen Forschungsgemeinschaft
-			</small>
+			<p>Ein Projekt des Schweizerischen Nationalfonds und der Deutschen Forschungsgemeinschaft</p>
+			<Zitierempfehlung mode="popup" />
 		</div>
 		<div class="bg-[url('$lib/assets/G063v.jpg')] bg-cover">
 			<div
